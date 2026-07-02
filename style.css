@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0A0E1A;
+  --cyan: #00F5FF;
+  --magenta: #FF0099;
+  --gold: #FFD600;
+  --text: #FFFFFF;
+  --text-secondary: #A0A8B8;
+  --error: #FF3B3B;
+  --whatsapp: #25D366;
+  --card-bg: #111827;
+  --border-subtle: rgba(0, 245, 255, 0.18);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── UTILITÁRIOS ── */
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.magenta {
+  color: var(--magenta);
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── BARRA SUPERIOR ── */
+
+.top-bar {
+  background: linear-gradient(90deg, rgba(0,245,255,0.12), rgba(255,0,153,0.12));
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.top-bar p {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── HERO ── */
+
+.hero {
+  padding: 40px 0 32px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.hero .subheadline {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+/* ── MOCKUP VÍDEO ── */
+
+.video-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.video-placeholder {
+  position: relative;
+  width: min(260px, 72vw);
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(160deg, #001a2e 0%, #002a3a 100%);
+  border: 2px solid var(--cyan);
+  border-radius: 16px;
+  box-shadow: 0 0 28px rgba(0,245,255,0.25), 0 0 60px rgba(0,245,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.play-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(0,245,255,0.15);
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(0,245,255,0.4);
+}
+
+.play-icon svg {
+  margin-left: 4px;
+}
+
+/* ── BULLETS ── */
+
+.benefits {
+  list-style: none;
+  text-align: left;
+  margin: 0 auto 36px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.97rem;
+  color: var(--text);
+}
+
+.benefits li .check {
+  color: var(--cyan);
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── CARD DE FORMULÁRIO ── */
+
+.form-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 0 32px rgba(0,245,255,0.06), 0 0 80px rgba(255,0,153,0.04);
+  margin-bottom: 40px;
+}
+
+.form-card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+  color: var(--text-secondary);
+}
+
+.form-group input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,245,255,0.12);
+}
+
+.btn-cta {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0,245,255,0.35), 0 0 40px rgba(255,0,153,0.2);
+  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+  text-transform: uppercase;
+}
+
+.btn-cta:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(0,245,255,0.5), 0 0 60px rgba(255,0,153,0.3);
+}
+
+.btn-cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.security-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+.error-msg {
+  display: none;
+  color: var(--error);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(255,59,59,0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(255,59,59,0.2);
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* ── RODAPÉ ── */
+
+footer {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ════════════════════════════════════════
+   OBRIGADO PAGE
+════════════════════════════════════════ */
+
+.obrigado-hero {
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--cyan);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 0 32px rgba(0,245,255,0.4), 0 0 64px rgba(0,245,255,0.15);
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 32px rgba(0,245,255,0.4), 0 0 64px rgba(0,245,255,0.15); }
+  50%       { box-shadow: 0 0 48px rgba(0,245,255,0.65), 0 0 100px rgba(0,245,255,0.25); }
+}
+
+.obrigado-hero h1 {
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.obrigado-hero .subheadline {
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  background: var(--whatsapp);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(37,211,102,0.45), 0 0 60px rgba(37,211,102,0.15);
+  transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+  margin-bottom: 40px;
+}
+
+.btn-whatsapp:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(37,211,102,0.6), 0 0 80px rgba(37,211,102,0.2);
+}
+
+/* ── DIVISOR ── */
+
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+  border: none;
+  margin: 0 auto 40px;
+  max-width: 400px;
+}
+
+/* ── BLOCO FORMULÁRIO PESQUISA ── */
+
+.survey-block {
+  margin-bottom: 48px;
+}
+
+.survey-block h2 {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.survey-block .survey-desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 24px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.iframe-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.iframe-card iframe {
+  display: block;
+  width: 100%;
+  min-height: 800px;
+  border: none;
+  background: transparent;
+}
+
+/* ── RESPONSIVIDADE ── */
+
+@media (max-width: 400px) {
+  .form-card {
+    padding: 20px 16px 18px;
+  }
+  .btn-whatsapp {
+    width: 100%;
+    justify-content: center;
+  }
+}
